@@ -30,8 +30,6 @@ const SLIDES = [
     alt: 'También en TCG Fans: buscanos como CrackTCG',
     desktop: '/banners/hero-tcgfans-desktop.webp',
     mobile: '/banners/hero-tcgfans-mobile.webp',
-    // En mobile el arte ya trae la pastilla "TCG Fans /CrackTCG" abajo al centro.
-    hideCtaMobile: true,
   },
   {
     key: 'slabs',
@@ -59,10 +57,6 @@ const SLIDES = [
     mobile: '/banners/hero-nuevos-mobile.webp',
   },
 ];
-
-// Swiper necesita más slides que los visibles para hacer loop con slides
-// centrados y asomando a los costados: se duplica la lista.
-const LOOP_SLIDES = [...SLIDES, ...SLIDES.map((s) => ({ ...s, key: `${s.key}-b` }))];
 
 // Copos con valores fijos (no Math.random) para que el HTML del servidor y del
 // cliente coincidan.
@@ -142,16 +136,16 @@ function Slide({ slide, priority }) {
 
       {slide.snow && <Snow />}
 
-      {/* CTA de vidrio: abajo al centro en mobile, bajo el titular en desktop */}
+      {/* CTA de vidrio bajo el titular: en mobile queda entre la bajada y las cartas */}
       <span
-        className={`hero-cta ${slide.hideCtaMobile ? 'hidden md:inline-flex' : 'inline-flex'} absolute left-1/2 -translate-x-1/2 bottom-[6%] md:left-[6.25%] md:translate-x-0 md:bottom-[9.5%] items-center gap-3 h-12 md:h-[clamp(44px,3.6vw,58px)] pl-7 pr-5 md:pl-8 md:pr-6 rounded-full text-[15px] md:text-[clamp(14px,1.15vw,18px)] font-semibold tracking-[-0.01em] whitespace-nowrap backdrop-blur-md transition-all duration-300 ${
+        className={`hero-cta inline-flex absolute left-[7.4%] top-[42%] md:top-auto md:left-[6.25%] md:bottom-[9.5%] items-center gap-2 md:gap-3 h-10 md:h-[clamp(44px,3.6vw,58px)] pl-5 pr-4 md:pl-8 md:pr-6 rounded-full text-[14px] md:text-[clamp(14px,1.15vw,18px)] font-semibold tracking-[-0.01em] whitespace-nowrap backdrop-blur-md transition-all duration-300 ${
           slide.light
             ? 'bg-[#0B0B0B]/85 text-white ring-1 ring-black/10 group-hover:bg-[#0B0B0B]'
             : 'bg-white/10 text-white ring-1 ring-white/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] group-hover:bg-white group-hover:text-[#0B0B0B]'
         }`}
       >
         {slide.cta}
-        <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+        <ArrowRight size={16} className="md:w-[18px] md:h-[18px] transition-transform duration-300 group-hover:translate-x-1" />
       </span>
     </Wrapper>
   );
@@ -164,7 +158,7 @@ export default function HeroCarousel() {
   return (
     <section className="relative" aria-roledescription="carrusel" aria-label="Destacados">
       {/* Sin animación de entrada: el banner es el LCP y un fade lo retrasa. */}
-      <div className="hero-swiper relative">
+      <div className="hero-swiper relative px-4 sm:px-0">
         <Swiper
           modules={[Autoplay, A11y, Keyboard]}
           onSwiper={(s) => { swiperRef.current = s; }}
@@ -175,15 +169,15 @@ export default function HeroCarousel() {
           grabCursor
           keyboard={{ enabled: true }}
           autoplay={{ delay: 5500, disableOnInteraction: false, pauseOnMouseEnter: true }}
-          slidesPerView={1.12}
-          spaceBetween={10}
+          slidesPerView={1}
+          spaceBetween={12}
           breakpoints={{
             640: { slidesPerView: 1.14, spaceBetween: 16 },
             1024: { slidesPerView: 1.2, spaceBetween: 24 },
             1600: { slidesPerView: 1.26, spaceBetween: 28 },
           }}
         >
-          {LOOP_SLIDES.map((slide, i) => (
+          {SLIDES.map((slide, i) => (
             <SwiperSlide key={slide.key}>
               <Slide slide={slide} priority={i === 0} />
             </SwiperSlide>

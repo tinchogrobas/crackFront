@@ -155,9 +155,12 @@ h1, h2, h3 {
 @media (min-width: 1024px) {
   .rail-fade { --fade-size: 96px; }
 }
-.hero-swiper .swiper {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+/* En mobile va un solo banner a lo ancho: sin desvanecido en los bordes. */
+@media (min-width: 640px) {
+  .hero-swiper .swiper {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
 }
 
 /* Entrada de página: CSS puro, así el HTML del server se ve sin esperar al JS. */
