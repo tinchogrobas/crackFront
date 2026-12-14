@@ -15,7 +15,8 @@ import { WHATSAPP_URL, INSTAGRAM_URL } from '@/lib/social';
 
 // Cerrar la pestaña es una preferencia del visitante; si el storage no está
 // disponible (modo privado, bloqueado) simplemente vuelve a aparecer.
-const IG_DISMISS_KEY = 'crack_ig_tab_dismissed';
+// v2: con el rediseño la pestaña vuelve a mostrarse aunque la hayan cerrado antes.
+const IG_DISMISS_KEY = 'crack_ig_tab_dismissed_v2';
 
 // Logo oficial de WhatsApp (burbuja + teléfono), con el teléfono calado para
 // que tome el verde del botón. El de react-icons queda chico y descentrado.
@@ -53,7 +54,7 @@ export default function FloatingContact() {
     <>
       {/* Instagram — pestaña lateral */}
       <div
-        className={`fixed left-0 top-1/2 z-30 -translate-y-1/2 transition-transform duration-500 ease-[cubic-bezier(0.215,0.61,0.355,1)] ${
+        className={`fixed left-0 top-1/2 z-[35] -translate-y-1/2 transition-transform duration-500 ease-[cubic-bezier(0.215,0.61,0.355,1)] ${
           igVisible ? 'translate-x-0' : '-translate-x-[120%]'
         }`}
         aria-hidden={!igVisible}
@@ -65,10 +66,10 @@ export default function FloatingContact() {
             rel="noopener noreferrer"
             tabIndex={igVisible ? 0 : -1}
             aria-label="Seguinos en Instagram"
-            className="group flex flex-col items-center gap-2.5 rounded-r-md bg-gradient-to-b from-[#C8972E] to-[#B8851F] px-2 py-4 sm:px-2.5 sm:py-5 text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35)] transition-[padding,filter] duration-300 hover:pl-3.5 hover:brightness-105"
+            className="group flex flex-col items-center gap-2.5 rounded-r-2xl bg-[#E3B24A] px-1.5 py-3 sm:px-2.5 sm:py-5 text-[#0B0B0B] ring-1 ring-black/10 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] transition-[padding,background-color] duration-300 hover:pl-3.5 hover:bg-[#F0C25C]"
           >
-            <FaInstagram className="h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0" aria-hidden="true" />
-            <span className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em]">
+            <FaInstagram className="h-3.5 w-3.5 sm:h-[18px] sm:w-[18px] shrink-0" aria-hidden="true" />
+            <span className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap text-[10.5px] sm:text-[13px] font-semibold tracking-[-0.01em]">
               Seguinos en Instagram
             </span>
           </a>
@@ -77,7 +78,7 @@ export default function FloatingContact() {
             onClick={dismissIg}
             tabIndex={igVisible ? 0 : -1}
             aria-label="Cerrar"
-            className="absolute -right-2.5 -top-2.5 flex h-5 w-5 items-center justify-center rounded-full border border-white/80 bg-[#1A1A1A] text-white shadow-md transition-colors hover:bg-black"
+            className="absolute -right-2.5 -top-2.5 flex h-5 w-5 items-center justify-center rounded-full border border-white bg-[#0B0B0B] text-white shadow-md transition-colors hover:bg-black"
           >
             <X size={11} strokeWidth={3} />
           </button>

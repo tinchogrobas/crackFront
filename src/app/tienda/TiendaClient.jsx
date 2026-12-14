@@ -468,15 +468,14 @@ export default function TiendaClient({ pageSize, initialData, initialFilters, op
     <div className="pt-28 pb-20">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
         <div className="mb-10">
-          <p className="text-[11px] tracking-[0.3em] text-[#C8972E] uppercase mb-2 font-medium">Catalogo</p>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-[-0.02em] text-[#1A1A1A]">Crack Store<span className="text-[#C8972E]">.</span></h1>
-          {total > 0 && <p className="text-[13px] text-[#6B6560]/70 mt-2">{total} productos</p>}
+          <h1 className="text-[40px] sm:text-[64px] font-bold tracking-[-0.05em] leading-[0.95] text-[#0B0B0B]">Tienda<span className="text-[#C8972E]">.</span></h1>
+          {total > 0 && <p className="text-[15px] text-black/50 mt-3 tracking-[-0.01em]">{total} productos</p>}
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 mb-8">
           <div className="relative flex-1">
-            <Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6B6560]/40" />
-            <input type="text" placeholder="Buscar..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full bg-white border border-[#E8E4DD] pl-10 pr-4 py-3 text-[13px] text-[#1A1A1A] outline-none focus:border-[#C8972E]/40 placeholder:text-[#6B6560]/40 transition-all" />
+            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6B6560]/40" />
+            <input type="text" placeholder="Buscar..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full h-12 rounded-full bg-white ring-1 ring-black/10 pl-11 pr-4 text-[15px] text-[#1A1A1A] outline-none focus:border-[#C8972E]/40 placeholder:text-[#6B6560]/40 transition-all" />
           </div>
 
           <div className="relative">
@@ -488,14 +487,14 @@ export default function TiendaClient({ pageSize, initialData, initialFilters, op
                 setCurrentPage(1);
                 navigateWithState({ ordering: nextOrdering, currentPage: 1 });
               }}
-              className="appearance-none bg-white border border-[#E8E4DD] px-4 py-3 pr-10 text-[13px] text-[#6B6560] outline-none focus:border-[#C8972E]/40 cursor-pointer transition-all"
+              className="appearance-none h-12 rounded-full bg-white ring-1 ring-black/10 pl-5 pr-10 text-[15px] text-[#6B6560] outline-none focus:border-[#C8972E]/40 cursor-pointer transition-all"
             >
               {sortOptions.map((o) => <option key={o.value} value={o.value} className="bg-white">{o.label}</option>)}
             </select>
             <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B6560]/40 pointer-events-none" />
           </div>
 
-          <button onClick={() => setFiltersOpen(!filtersOpen)} className="lg:hidden flex items-center justify-center gap-2 bg-white border border-[#E8E4DD] px-4 py-3 text-[13px] text-[#6B6560] hover:border-[#D4CFC6] transition-all">
+          <button onClick={() => setFiltersOpen(!filtersOpen)} className="lg:hidden flex items-center justify-center gap-2 h-12 rounded-full bg-[#0B0B0B] text-white px-5 text-[15px] hover:bg-[#1c1c1c] transition-all">
             <SlidersHorizontal size={15} />
             Filtros
             {activeCount > 0 && <span className="bg-[#C8972E] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">{activeCount}</span>}
@@ -522,18 +521,20 @@ export default function TiendaClient({ pageSize, initialData, initialFilters, op
 
           <div className="flex-1">
             {loading ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
                 {Array.from({ length: 8 }).map((_, i) => <SkeletonCard key={i} />)}
               </div>
             ) : products.length > 0 ? (
               <>
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                {/* Entrada escalonada en CSS (más liviana que framer con 24+ cards):
+                    al cambiar de página o filtro las cards se remontan y vuelve a correr. */}
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
                   {products.map((p, i) => (
-                    <motion.div key={p.id} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
+                    <div key={`${currentPage}-${p.id}`} className="card-enter" style={{ animationDelay: `${Math.min(i, 11) * 45}ms` }}>
                       <ProductCard product={p} listName={listName} listIndex={(currentPage - 1) * pageSize + i} />
-                    </motion.div>
+                    </div>
                   ))}
-                </motion.div>
+                </div>
 
                 {totalPages > 1 && (
                   <div className="mt-8 sm:mt-10 border-t border-[#E8E4DD] pt-5 sm:pt-6">

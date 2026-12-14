@@ -1,8 +1,10 @@
-﻿'use client';
+'use client';
 import { memo, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { getCategories } from '@/lib/api';
+import { SectionTitle } from './ProductRail';
 
 const HOME_CATEGORY_ORDER = ['singles', 'slabs', 'sellados', 'accesorios', 'mystery-packs'];
 const HOME_CATEGORY_ORDER_INDEX = HOME_CATEGORY_ORDER.reduce((acc, slug, index) => {
@@ -12,11 +14,12 @@ const HOME_CATEGORY_ORDER_INDEX = HOME_CATEGORY_ORDER.reduce((acc, slug, index) 
 
 // Imagen por slug  agregá las tuyas acá
 const CATEGORY_IMAGES = {
-  singles: '/categories/singles.png',
-  slabs: '/categories/slabs.png',
-  sellados: '/categories/productos-sellados.png',
-  accesorios: '/categories/accesorios.png',
-  'mystery-packs': '/categories/mystery-pack.png',
+  // Arte de Figma ("Categorías — export"), 800x800 webp.
+  singles: '/categories/singles-v3.webp',
+  slabs: '/categories/slabs-v3.webp',
+  sellados: '/categories/sellados-v3.webp',
+  accesorios: '/categories/accesorios-v3.webp',
+  'mystery-packs': '/categories/mystery-packs-v3.webp',
 };
 
 let categoriesCache = null;
@@ -47,14 +50,17 @@ const CategoryCard = memo(function CategoryCard({ cat, size }) {
 
   return (
     <Link href={`/tienda?category=${cat.slug}`} className={`group flex-shrink-0 ${size}`}>
-      <div className="relative aspect-square overflow-hidden rounded-xl border border-[#E8E4DD]/80 bg-[#F8F6F2] group-hover:border-[#C8972E]/40 transition-all duration-300 group-hover:shadow-[0_8px_30px_rgba(200,151,46,0.1)]">
+      <div className="relative aspect-square overflow-hidden rounded-[20px] ring-1 ring-black/[0.06] bg-[#F2F1EE] transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1 group-hover:shadow-[0_22px_44px_-18px_rgba(0,0,0,0.3)]">
         <Image
           src={img}
           alt={cat.name}
           fill
-          sizes="(max-width: 640px) 140px, (max-width: 1024px) 33vw, 285px"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 33vw, 280px"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]"
         />
+        <span className="absolute right-3 bottom-3 sm:right-4 sm:bottom-4 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#0B0B0B] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.3)] opacity-0 translate-y-2 scale-90 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]" aria-hidden="true">
+          <ArrowUpRight size={18} />
+        </span>
       </div>
     </Link>
   );
@@ -63,17 +69,18 @@ const CategoryCard = memo(function CategoryCard({ cat, size }) {
 function CategoryCardSkeleton({ size }) {
   return (
     <div className={`flex-shrink-0 ${size} animate-pulse`}>
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-[#F0EDE6]" />
+      <div className="relative aspect-square overflow-hidden rounded-[20px] bg-[#F0EFEC]" />
     </div>
   );
 }
 
 const SKELETON_COUNT = Object.keys(CATEGORY_IMAGES).length;
 
-export default function CategoriesGrid() {
-  const [categories, setCategories] = useState(categoriesCache);
+export default function CategoriesGrid({ initial = null }) {
+  const [categories, setCategories] = useState(categoriesCache || initial);
 
   useEffect(() => {
+    if (!categoriesCache && Array.isArray(initial)) categoriesCache = initial;
     if (categoriesCache) {
       setCategories(categoriesCache);
       return;
@@ -95,7 +102,7 @@ export default function CategoriesGrid() {
     }
 
     categoriesRequestPromise.then(setCategories);
-  }, []);
+  }, [initial]);
 
   const orderedCategories = useMemo(() => {
     if (!Array.isArray(categories)) return [];
@@ -122,16 +129,19 @@ export default function CategoriesGrid() {
   if (!isLoading && items.length === 0) return null;
 
   return (
-    <section className="py-8 sm:py-10 border-t border-[#E8E4DD]">
+    <section className="pt-12 sm:pt-20 pb-4">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mb-6 sm:mb-10">
+        <SectionTitle>Explorá la tienda</SectionTitle>
+      </div>
       {/* Mobile: scroll horizontal */}
-      <div className="sm:hidden flex gap-3 overflow-x-auto hide-scrollbar px-5 pb-1">
+      <div className="sm:hidden flex gap-3 overflow-x-auto hide-scrollbar px-5 pb-1 snap-x snap-mandatory scroll-pl-5 rail-fade">
         {items.map((cat, i) => (isLoading
-          ? <CategoryCardSkeleton key={i} size="w-[140px]" />
-          : <CategoryCard key={cat.slug} cat={cat} size="w-[140px]" />
+          ? <CategoryCardSkeleton key={i} size="w-[44%] snap-start" />
+          : <CategoryCard key={cat.slug} cat={cat} size="w-[44%] snap-start" />
         ))}
       </div>
       {/* Desktop: grid */}
-      <div className="hidden sm:grid max-w-[1400px] mx-auto px-8 grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="hidden sm:grid max-w-[1440px] mx-auto px-8 lg:px-12 grid-cols-3 lg:grid-cols-5 gap-4">
         {items.map((cat, i) => (isLoading
           ? <CategoryCardSkeleton key={i} size="w-full" />
           : <CategoryCard key={cat.slug} cat={cat} size="w-full" />

@@ -162,8 +162,8 @@ export default function ProductDetailClient({ product }) {
                   </div>
                 )}
                 {hasDiscount && (
-                  <span className="absolute top-3 left-3 bg-[#C8972E] text-white text-[11px] font-bold px-3 py-1.5 rounded-sm shadow-md z-20">
-                    -{product.discount_percent}%
+                  <span className="corner-ribbon z-20" aria-hidden="true">
+                    <span className="corner-ribbon__band bg-[#C8102E] text-white">-{product.discount_percent}%</span>
                   </span>
                 )}
               </div>
@@ -186,10 +186,10 @@ export default function ProductDetailClient({ product }) {
               un `initial: opacity 0`, al hidratar framer-motion lo apaga y lo
               vuelve a encender, y el botón de compra parpadea. */}
           <div className="flex flex-col">
-            <p className="text-[11px] tracking-[0.16em] text-[#5F5A54] uppercase mb-2.5">
+            <p className="text-[14px] text-black/50 mb-2.5">
               {product.tcg?.name} — {categoryName}
             </p>
-            <h1 className="text-[26px] sm:text-[32px] lg:text-[38px] font-black leading-[1.08] sm:leading-[1.05] tracking-[-0.03em] text-[#2F2A25]">
+            <h1 className="text-[28px] sm:text-[36px] lg:text-[44px] font-bold leading-[1.02] tracking-[-0.045em] text-[#0B0B0B]">
               {product.name}
             </h1>
 
@@ -267,13 +267,13 @@ export default function ProductDetailClient({ product }) {
                       página y el shimmer lo dejaba ilegible al pasar por el
                       punto claro del gradiente. */}
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
-                    <span className="text-[34px] sm:text-[38px] font-black leading-none tracking-[-0.03em] text-[#2F2A25]">
+                    <span className={`text-[34px] sm:text-[40px] font-bold leading-none tracking-[-0.04em] ${hasDiscount ? 'text-[#C8102E]' : 'text-[#0B0B0B]'}`}>
                       {formatPrice(transferPrice)}
                     </span>
                     {hasDiscount && (
                       <>
-                        <span className="text-[16px] font-medium text-[#6B6560]/45 line-through">{formatPrice(product.price_ars)}</span>
-                        <span className="inline-flex items-center rounded-full bg-[#C8972E]/10 px-2.5 py-1 text-[11px] font-bold tracking-wide text-[#B8851F]">-{product.discount_percent}%</span>
+                        <span className="text-[18px] font-medium text-black/40 line-through decoration-[#C8102E]/70">{formatPrice(product.price_ars)}</span>
+                        <span className="inline-flex items-center rounded-full bg-[#C8102E] px-2.5 py-1 text-[12px] font-bold text-white">-{product.discount_percent}%</span>
                       </>
                     )}
                     <span className="text-[13px] font-medium text-[#6B6560]">por transferencia bancaria</span>
@@ -307,7 +307,7 @@ export default function ProductDetailClient({ product }) {
                   onClick={handleAddToCart}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
-                  className="flex-1 min-w-0 bg-[#C8972E] text-white text-[12px] sm:text-[13px] tracking-[0.06em] sm:tracking-[0.12em] uppercase font-bold py-[18px] px-4 sm:px-8 hover:bg-[#B8851F] transition-colors flex items-center justify-center gap-2 sm:gap-2.5 rounded-md shadow-lg shadow-[#C8972E]/20"
+                  className="flex-1 min-w-0 bg-[#0B0B0B] text-white text-[15px] sm:text-[16px] tracking-[-0.01em] font-semibold h-14 px-4 sm:px-8 hover:bg-[#E3B24A] hover:text-[#0B0B0B] transition-colors duration-300 flex items-center justify-center gap-2 sm:gap-2.5 rounded-full shadow-[0_14px_30px_-12px_rgba(0,0,0,0.45)]"
                 >
                   <ShoppingBag size={16} />
                   Agregar al carrito

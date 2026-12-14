@@ -28,7 +28,155 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  /* Antes Space Grotesk: ahora todo el sitio va en Inter, como cardlab. */
+  font-family: var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.03em;
+}
+
+/* ─── Rediseño 2026-12 (estilo cardlab) ─────────────────────────────────── */
+
+/* Marquee genérico: la pista lleva dos copias iguales y corre la mitad. */
+@keyframes marquee-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: marquee-x var(--marquee-duration, 30s) linear infinite;
+  will-change: transform;
+}
+.marquee-track--reverse { animation-direction: reverse; }
+.announce-track {
+  animation: marquee-x 40s linear infinite;
+}
+.announce-track:hover,
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Subrayado del navbar: crece desde la izquierda. */
+.nav-link .nav-underline {
+  position: absolute;
+  left: 12px;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  background: #E3B24A;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(.22, 1, .36, 1);
+}
+.nav-link:hover .nav-underline,
+.nav-link[aria-expanded='true'] .nav-underline { transform: scaleX(1); }
+
+/* Cinta diagonal en la esquina de la card ("Nuevo", "-15%"). */
+.corner-ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  z-index: 10;
+  pointer-events: none;
+}
+.corner-ribbon__band {
+  position: absolute;
+  top: 20px;
+  right: -36px;
+  width: 150px;
+  transform: rotate(45deg);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 0;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 640px) {
+  .corner-ribbon { width: 112px; height: 112px; }
+  .corner-ribbon__band { top: 24px; right: -38px; width: 170px; font-size: 12px; padding: 6px 0; }
+}
+
+/* Texto con contorno (sección GEM / MINT). */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
+}
+@media (min-width: 640px) {
+  .text-outline { -webkit-text-stroke-width: 2px; }
+}
+
+/* Hero: los slides que asoman a los costados se atenúan y achican. */
+.hero-swiper .swiper-slide .hero-slide-inner {
+  transition: transform 0.85s cubic-bezier(.22, 1, .36, 1), opacity 0.85s cubic-bezier(.22, 1, .36, 1), filter 0.85s;
+}
+.hero-swiper .swiper-slide:not(.swiper-slide-active) .hero-slide-inner {
+  transform: scale(0.94);
+  opacity: 0.5;
+  filter: saturate(0.7);
+}
+.hero-swiper .swiper-slide:not(.swiper-slide-active) .hero-cta { opacity: 0; }
+.hero-cta { transition: opacity 0.5s, background-color 0.3s, color 0.3s; }
+
+/* Barra de progreso del indicador activo: dura lo mismo que el autoplay. */
+@keyframes hero-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.hero-progress { animation: hero-progress 5.5s linear forwards; }
+
+/* Nieve del banner de Navidad: copos que caen con un leve vaivén. */
+@keyframes snow-fall {
+  from { transform: translate3d(0, -12%, 0); }
+  to { transform: translate3d(var(--drift, 0px), 112%, 0); }
+}
+@keyframes snow-sway {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: var(--sway, 12px); }
+}
+.snow-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.snow-col { position: absolute; top: 0; bottom: 0; animation: snow-fall var(--dur, 9s) linear var(--delay, 0s) infinite; will-change: transform; }
+.snow-flake { display: block; border-radius: 9999px; background: #fff; animation: snow-sway var(--sway-dur, 3.5s) ease-in-out infinite; }
+
+/* Carruseles: los bordes se desvanecen en vez de cortar en seco. */
+@property --fade-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.rail-fade {
+  --fade-size: 56px;
+  --fade-l: 0px;
+  --fade-r: var(--fade-size);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  transition: --fade-l 0.4s ease, --fade-r 0.4s ease;
+}
+@media (min-width: 1024px) {
+  .rail-fade { --fade-size: 96px; }
+}
+.hero-swiper .swiper {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+/* Entrada de página: CSS puro, así el HTML del server se ve sin esperar al JS. */
+@keyframes page-enter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter { animation: page-enter 0.55s cubic-bezier(.22, 1, .36, 1) both; }
+
+/* Grilla de la tienda: las cards entran escalonadas cada vez que cambia la página o el filtro. */
+@keyframes card-enter {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.card-enter { animation: card-enter 0.6s cubic-bezier(.22, 1, .36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .announce-track, .hero-progress, .page-enter, .card-enter { animation: none; }
+  .snow-layer { display: none; }
 }
 
 ::-webkit-scrollbar { width: 4px; }
@@ -731,7 +879,8 @@ details.accordion[open] .icon-minus { display: block; }
   bottom: 18px;
 }
 .mm-title {
-  font-family: var(--font-bebas), var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: -0.03em;
   font-size: 32px;
   line-height: 1;
   font-weight: 800;
@@ -840,4 +989,15 @@ details.accordion[open] .icon-minus { display: block; }
   .mm-image:hover .mm-image-wrapper {
     transform: none !important;
   }
+}
+
+/* Skeleton: brillo que barre de izquierda a derecha. */
+@keyframes skeleton-sweep {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(100deg, #F1F0ED 30%, #FAF9F7 50%, #F1F0ED 70%);
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
 }

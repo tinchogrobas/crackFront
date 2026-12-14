@@ -54,7 +54,7 @@ export default function TiendaMegaMenu({ data, open, primed, onOpenChange, linkC
   return (
     <div
       ref={rootRef}
-      className="h-14 sm:h-16 flex items-center"
+      className="self-stretch flex items-center"
       onMouseEnter={() => onOpenChange(true)}
       onMouseLeave={close}
       onKeyUp={(e) => { if (e.key === 'Escape') close(); }}

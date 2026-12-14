@@ -48,15 +48,15 @@ export default function VideoBanner() {
   const { count, ref: counterRef } = useCountUp(clientTarget);
 
   return (
-    <section className="py-20 sm:py-28 border-t border-[#E8E4DD]">
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-4">
+    <section className="py-10 sm:py-16 px-3 sm:px-6">
+      <div className="max-w-[1440px] mx-auto rounded-[28px] bg-[#F2F1EE] px-6 py-12 sm:px-12 sm:py-16">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-10 gap-x-6 sm:gap-4">
           {stats.map((stat, i) => (
-            <motion.div key={stat.key} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="text-center group" ref={stat.key === 'clientes' ? counterRef : undefined}>
-              <p className="font-display text-4xl sm:text-5xl font-bold gradient-text tracking-tight">
+            <motion.div key={stat.key} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="text-center sm:text-left sm:border-l sm:first:border-l-0 sm:border-black/10 sm:pl-8 sm:first:pl-0" ref={stat.key === 'clientes' ? counterRef : undefined}>
+              <p className="text-[clamp(28px,9vw,44px)] sm:text-[52px] lg:text-[64px] font-bold tracking-[-0.05em] leading-none text-[#0B0B0B] tabular-nums">
                 {stat.key === 'clientes' ? `${count.toLocaleString('es-AR')}+` : stat.value}
               </p>
-              <p className="text-[11px] tracking-[0.2em] text-[#6B6560] uppercase mt-2 group-hover:text-[#1A1A1A] transition-colors">{stat.label}</p>
+              <p className="text-[15px] sm:text-[17px] text-black/55 tracking-[-0.01em] mt-2">{stat.label}</p>
             </motion.div>
           ))}
         </div>

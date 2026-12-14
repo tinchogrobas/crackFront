@@ -1,4 +1,4 @@
-import { Inter, Space_Grotesk, Barlow_Condensed } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { cookies } from 'next/headers';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
@@ -37,25 +37,13 @@ const inter = Inter({
   display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const barlowCondensed = Barlow_Condensed({
-  subsets: ['latin'],
-  weight: ['700', '800'],
-  variable: '--font-bebas',
-  display: 'swap',
-});
 
 const DEFAULT_TITLE = `${SITE_NAME} — Cartas Pokémon TCG en Argentina`;
 const DEFAULT_DESCRIPTION =
   'Tienda oficial de cartas Pokémon TCG en Argentina. Singles, Slabs certificados PSA/BGS/CGC, sobres sellados, accesorios y Mystery Packs. Envíos a todo el país. Precios en pesos argentinos.';
 
 export const viewport = {
-  themeColor: '#1A1A1A',
+  themeColor: '#0B0B0B',
   colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
@@ -307,7 +295,7 @@ export default async function RootLayout({ children }) {
     isMaintenance = false;
   }
   return (
-    <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable} ${barlowCondensed.variable}`}>
+    <html lang="es" className={`${inter.variable}`}>
       <head>
         {/* hreflang — sitio mono-idioma (es-AR). Se emite manual porque Next.js
             dedup cuando canonical y language apuntan a la misma URL. */}
@@ -368,7 +356,7 @@ export default async function RootLayout({ children }) {
                   color: '#1A1A1A',
                   border: '1px solid #E8E4DD',
                   fontSize: '13px',
-                  borderRadius: '0',
+                  borderRadius: '14px',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
                 },
               }}
