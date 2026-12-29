@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Portadas animadas de los mails. Parámetros: title ("Gracias por|tu compra"), mode (carousel | fan | conveyor), items (ids de slabs/). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  #s { position: relative; width: 540px; height: 620px; overflow: hidden; background: #0B0B0B; font-family: Inter, sans-serif; color: #fff; }
+  .floor { position: absolute; left: -60px; right: -60px; top: 392px; height: 420px; background: #C8972E; transform: rotate(-7deg); }
+  .floor2 { position: absolute; left: -60px; right: -60px; top: 380px; height: 5px; background: #E3B24A; transform: rotate(-7deg); }
+  .logo { position: absolute; top: 34px; left: 50%; width: 118px; margin-left: -59px; }
+  .title { position: absolute; top: 88px; left: 0; right: 0; margin: 0; text-align: center; font-weight: 900; font-size: 54px; line-height: .98; letter-spacing: -2.2px; word-spacing: 5px; }
+  .title i { font-style: normal; color: #E3B24A; }
+  .slab { position: absolute; top: 226px; left: 50%; width: 200px; margin-left: -100px; transform-origin: 50% 100%; }
+  .slab img { width: 100%; display: block; border-radius: 9px; }
+  .shine { position: absolute; inset: 0; overflow: hidden; border-radius: 9px; }
+  .shine b { position: absolute; top: -20%; bottom: -20%; width: 54px; background: rgba(255,255,255,.34); transform: skewX(-18deg); }
+  .cap { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: #0B0B0B; font-weight: 800; font-size: 14px; letter-spacing: -.1px; }
+</style></head>
+<body><div id="s"><div class="floor"></div><div class="floor2"></div>
+<img class="logo" src="../../public/mail/logo.png"><p class="title" id="title"></p><div id="slabs"></div><div class="cap" id="cap"></div></div>
+<script>
+const NAMES = { charizard: "Charizard ex · PSA 10", glaceon: "Glaceon VMAX · PSA 10", umbreon: "Umbreon ex · PSA 8", aerodactyl: "Aerodactyl V · PSA 10", reshiram: "Reshiram & Zekrom GX · PSA 8", hoopa: "Hoopa Promo · PSA 10", mew: "Shining Mew · PSA 8" };
+const q = new URLSearchParams(location.search), mode = q.get("mode"), ids = q.get("items").split(",");
+document.getElementById("title").innerHTML = q.get("title").split("|").join("<br>") + "<i>.</i>";
+const cap = document.getElementById("cap"), host = document.getElementById("slabs");
+const els = ids.map(id => { const d = document.createElement("div"); d.className = "slab"; d.innerHTML = `<img src="slabs/${id}.webp"><div class="shine"><b></b></div>`; host.appendChild(d); return d; });
+const clamp = v => Math.min(1, Math.max(0, v));
+const outCubic = x => 1 - Math.pow(1 - x, 3), inCubic = x => x * x * x;
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const outBack = x => 1 + 2.3 * Math.pow(x - 1, 3) + 1.3 * Math.pow(x - 1, 2);
+function place(el, x, y, rot, scale, show, z, shine) {
+  el.style.display = show ? "block" : "none"; el.style.zIndex = z;
+  el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${scale})`;
+  const b = el.querySelector("b"); b.style.display = shine > 0 && shine < 1 ? "block" : "none"; b.style.left = (-90 + shine * 360) + "px";
+}
+// Un slab por vez: entra, le pasa el destello, sale.
+const SLOT = 2;
+function carousel(t) {
+  const T = SLOT * els.length; let now = 0;
+  els.forEach((el, i) => {
+    let l = t - i * SLOT; if (l < -SLOT) l += T; if (l > T - SLOT) l -= T;
+    let x = 0, r = -3;
+    if (l < 0) { const k = outCubic(clamp((l + .4) / .4)); x = (1 - k) * 400; r = -3 + (1 - k) * 12; }
+    else if (l > SLOT - .4) { const k = inCubic(clamp((l - SLOT + .4) / .4)); x = -k * 400; r = -3 - k * 9; }
+    if (l >= 0 && l < SLOT - .2) now = i;
+    place(el, x, 0, r, 1, l >= -.4 && l <= SLOT, l < 0 ? 2 : 1, (l - .3) / .7);
+  });
+  cap.textContent = NAMES[ids[now]];
+}
+// Tres slabs suben y se abren.
+function fan(t) {
+  [[-122, -12, .86], [0, 0, 1], [122, 12, .86]].forEach(([x, r, sc], i) => {
+    const k = outBack(clamp((t - .1 - [1, 0, 2][i] * .2) / .6)), out = inCubic(clamp((t - 3.7) / .5));
+    place(els[i], x * k, (1 - k) * 430 + out * 430, r * k, sc, true, i === 1 ? 3 : 1, (t - 1.5 - i * .25) / .7);
+  });
+}
+// Cinta que avanza de a un slab.
+const STEP = 1.4;
+function conveyor(t) {
+  const n = els.length, off = Math.floor(t / STEP) + inOut(clamp((t % STEP) / .4));
+  els.forEach((el, i) => {
+    let p = ((i - off) % n + n) % n; if (p > n / 2) p -= n;
+    const near = 1 - clamp(Math.abs(p));
+    place(el, p * 192, 0, 0, .8 + near * .2, Math.abs(p) < 2, near > .5 ? 3 : 1, 0);
+  });
+}
+window.LOOP = { carousel: SLOT * els.length, fan: 4.3, conveyor: STEP * els.length }[mode];
+window.render = t => ({ carousel, fan, conveyor })[mode](((t % LOOP) + LOOP) % LOOP);
+render(1);
+</script></body></html>
