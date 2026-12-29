@@ -13,7 +13,13 @@
 import { Suspense, useEffect, useRef } from 'react';
 import Script from 'next/script';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { GA4_ID, GOOGLE_ADS_ID, GTM_ID, META_PIXEL_ID } from '@/lib/analytics.config';
+import {
+  CONSENT_STORAGE_KEY,
+  GA4_ID,
+  GOOGLE_ADS_ID,
+  GTM_ID,
+  META_PIXEL_ID,
+} from '@/lib/analytics.config';
 import { trackPageView } from '@/lib/analytics';
 
 /** El primero que exista define desde qué ID se pide gtag.js; después se configuran todos. */
@@ -104,6 +110,11 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+// El rechazo de cookies guardado se aplica antes del init: Consent Mode no alcanza al Pixel.
+try {
+  var c = JSON.parse(localStorage.getItem('${CONSENT_STORAGE_KEY}'));
+  if (c && c.state && c.state.ad_storage === 'denied') fbq('consent', 'revoke');
+} catch (e) {}
 fbq('init', '${META_PIXEL_ID}');
 fbq('track', 'PageView');`}
           </Script>
