@@ -203,12 +203,25 @@ function emit({
 }
 
 /**
+ * URL del evento sin query string, salvo `fbclid` (lo usa el server para atribuir).
+ * La pantalla de confirmación lleva el email del comprador en la URL y Meta no
+ * acepta datos personales en claro.
+ */
+function capiSourceUrl() {
+  const { origin, pathname, search } = window.location;
+  const fbclid = new URLSearchParams(search).get('fbclid');
+  return `${origin}${pathname}${fbclid ? `?fbclid=${encodeURIComponent(fbclid)}` : ''}`;
+}
+
+/**
  * Espeja el evento a la Conversions API. Falla en silencio a propósito: el
  * Pixel del browser ya lo mandó, y una caída de CAPI no puede romper un
  * checkout. `keepalive` lo mantiene vivo si la página navega en el medio
  * (justo lo que pasa al redirigir a Mercado Pago).
  */
 function sendToCapi({ eventName, eventId, customData, userData }) {
+  // `fbq('consent', 'revoke')` solo frena al Pixel: el server hay que frenarlo acá.
+  if (readConsent()?.state?.ad_storage === 'denied') return;
   try {
     fetch('/api/track', {
       method: 'POST',
@@ -217,7 +230,7 @@ function sendToCapi({ eventName, eventId, customData, userData }) {
       body: JSON.stringify({
         event_name: eventName,
         event_id: eventId,
-        event_source_url: window.location.href,
+        event_source_url: capiSourceUrl(),
         custom_data: customData || {},
         user_data: userData || {},
       }),
