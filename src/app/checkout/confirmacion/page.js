@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { verifyMercadoPagoPayment } from '@/lib/api';
 import { useCartStore } from '@/store/cartStore';
 import CheckoutStatusView from '@/components/checkout/CheckoutStatusView';
+import ShowroomPickup from '@/components/checkout/ShowroomPickup';
+import { SHOWROOM } from '@/lib/showroom';
 import { invalidateNewArrivalsCache } from '@/components/home/NewProducts';
 import { invalidateFeaturedProductsCache } from '@/components/home/FeaturedProducts';
 import { hasTrackedPurchase, trackPurchase } from '@/lib/analytics';
@@ -108,6 +110,7 @@ function ConfirmacionContent() {
         if (data.paid) {
           setPaymentVerified(true);
           setIsPending(false);
+          setPaymentMessage('');
           firePurchase(data.order_code || orderCode);
           clearCart();
           invalidateHomeProductCaches();
@@ -164,8 +167,8 @@ function ConfirmacionContent() {
     ? 'Estado: Aprobado'
     : (isPending ? 'Estado: En revision' : 'Estado: Validacion requerida');
   const defaultMessage = transferOrder
-    ? 'Tu orden se generó exitosamente. Te notificaremos apenas verifiquemos la transferencia.'
-    : 'Estamos revisando tu pedido y te contactaremos a la brevedad para coordinar el envio.';
+    ? 'Tu orden se generó exitosamente. Te notificaremos apenas verifiquemos la transferencia. Con el pago confirmado también podés retirar por el showroom: ' + SHOWROOM.hours.toLowerCase() + '.'
+    : 'Estamos revisando tu pedido y te contactaremos a la brevedad para coordinar la entrega.';
 
   return (
     <CheckoutStatusView
@@ -179,7 +182,9 @@ function ConfirmacionContent() {
       actions={[
         { href: '/tienda', label: 'VOLVER A LA TIENDA', primary: false },
       ]}
-    />
+    >
+      {paymentVerified && !transferOrder && !verifying && orderCode && <ShowroomPickup orderCode={orderCode} />}
+    </CheckoutStatusView>
   );
 }
 

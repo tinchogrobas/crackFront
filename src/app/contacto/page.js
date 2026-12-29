@@ -1,10 +1,11 @@
 'use client';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock3 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { sendContact } from '@/lib/api';
 import { trackContactLead } from '@/lib/analytics';
+import { SHOWROOM } from '@/lib/showroom';
 
 export default function ContactoPage() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -59,6 +60,7 @@ export default function ContactoPage() {
                 { icon: Mail, label: 'Email', value: 'cracktcg@gmail.com', href: 'mailto:cracktcg@gmail.com' },
                 { icon: Phone, label: 'WhatsApp', value: '+54 11 5058-8131', href: 'https://wa.me/541150588131', external: true },
                 { icon: MapPin, label: 'Ubicación', value: 'Deheza 2921, PB, Saavedra, Buenos Aires, Argentina' },
+                { icon: Clock3, label: 'Retiros por el showroom', value: `${SHOWROOM.hours}, coordinando por WhatsApp` },
               ].map(({ icon: Icon, label, value, href, external }) => {
                 const content = (
                   <>

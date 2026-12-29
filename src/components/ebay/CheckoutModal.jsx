@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Loader2, MapPin, Store, Truck, X } from 'lucide-react';
 import { formatUsd } from '@/lib/formatUsd';
+import { SHOWROOM } from '@/lib/showroom';
 
 const PROVINCES = [
   'Buenos Aires', 'CABA', 'Catamarca', 'Chaco', 'Chubut', 'Córdoba', 'Corrientes', 'Entre Ríos',
@@ -11,10 +12,8 @@ const PROVINCES = [
   'Tierra del Fuego', 'Tucumán',
 ];
 
-const PICKUP_ADDRESS = 'Deheza 2921, PB, Saavedra, Buenos Aires';
-
 const DELIVERY_OPTIONS = [
-  { value: 'pickup', label: 'Retiro en tienda', icon: Store, hint: PICKUP_ADDRESS },
+  { value: 'pickup', label: 'Retiro en tienda', icon: Store, hint: `${SHOWROOM.address}. ${SHOWROOM.hours}` },
   { value: 'home', label: 'Envío a domicilio', icon: Truck, hint: 'Coordinamos el costo al llegar' },
   { value: 'branch', label: 'Envío a sucursal', icon: MapPin, hint: 'Correo Argentino o Andreani' },
 ];

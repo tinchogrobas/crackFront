@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import { SHOWROOM } from '@/lib/showroom';
 
 const COLUMNS = [
   {
@@ -84,7 +85,10 @@ export default function Footer() {
 
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-white/40">
           <p>&copy; {new Date().getFullYear()} CRACK&reg;. Todos los derechos reservados.</p>
-          <p>Deheza 2921, PB, Saavedra, Buenos Aires, Argentina</p>
+          <p className="text-center sm:text-right">
+            <span className="block text-white/75">Retiros por el showroom: {SHOWROOM.hours.toLowerCase()}, coordinando por WhatsApp</span>
+            <span className="block mt-0.5">Deheza 2921, PB, Saavedra, Buenos Aires, Argentina</span>
+          </p>
         </div>
       </div>
     </footer>

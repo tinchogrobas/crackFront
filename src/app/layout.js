@@ -191,6 +191,12 @@ function OrganizationJsonLd() {
       latitude: BUSINESS.latitude,
       longitude: BUSINESS.longitude,
     },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '14:00',
+      closes: '19:00',
+    },
     areaServed: { '@type': 'Country', name: CONTACT.country },
     sameAs: Object.values(SOCIAL).filter(Boolean),
   };

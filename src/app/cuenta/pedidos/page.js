@@ -9,6 +9,7 @@ import { cardClass, primaryButton, sectionTitle } from '@/components/account/ui'
 import { getOrders } from '@/lib/customerApi';
 import { formatPrice } from '@/lib/formatPrice';
 import { imgProps } from '@/lib/imageProps';
+import { SHOWROOM, pickupWhatsappUrl } from '@/lib/showroom';
 
 const TONES = {
   success: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -83,6 +84,7 @@ function Timeline({ events }) {
 function OrderDetail({ order }) {
   const isPickup = order.shipping_type === 'pickup';
   const isBranch = order.shipping_method === 'branch_normal' || order.shipping_method === 'branch_express';
+  const canPickUp = order.status === 'paid' && !order.tracking && order.status_label !== 'Enviado';
   const place = [order.shipping_city, order.shipping_province].filter(Boolean).join(', ');
   const summary = [
     ['Subtotal', formatPrice(order.subtotal)],
@@ -139,7 +141,11 @@ function OrderDetail({ order }) {
 
           <DetailBlock icon={isPickup ? MapPin : Truck} title="Entrega">
             {isPickup ? (
-              <p>Retiro en el local</p>
+              <>
+                <p className="text-[#1A1A1A]">Retiro por el showroom</p>
+                <p>{SHOWROOM.address}</p>
+                <p>{SHOWROOM.hours}</p>
+              </>
             ) : (
               <>
                 <p className="text-[#1A1A1A]">{order.shipping_method_label}</p>
@@ -158,6 +164,19 @@ function OrderDetail({ order }) {
                   <span className="text-[#1A1A1A] font-medium">{order.tracking.code}</span>
                 )}
               </p>
+            )}
+            {canPickUp && (
+              <div className="mt-3">
+                {!isPickup && <p className="mb-2">¿Preferís retirarlo? Te esperamos en el showroom, {SHOWROOM.hours.toLowerCase()}.</p>}
+                <a
+                  href={pickupWhatsappUrl(order.order_code, { switching: !isPickup })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center rounded-lg bg-[#1A1A1A] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-black"
+                >
+                  {isPickup ? 'Coordinar por WhatsApp' : 'Retirar por el showroom'}
+                </a>
+              </div>
             )}
           </DetailBlock>
 

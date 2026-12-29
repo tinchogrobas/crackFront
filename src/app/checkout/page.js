@@ -18,6 +18,7 @@ import toast from 'react-hot-toast';
 import Link from 'next/link';
 import { useSession } from '@/components/account/SessionProvider';
 import { getAddresses } from '@/lib/customerApi';
+import { SHOWROOM } from '@/lib/showroom';
 import { Tag, AlertTriangle, Loader2, X, Truck, MapPin, CreditCard, Landmark, Banknote, BadgePercent, Store, Zap, Copy, Check, Upload, FileText } from 'lucide-react';
 
 const provinces = [
@@ -1103,7 +1104,7 @@ function CheckoutContent() {
                     <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3.5 mb-4 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <MapPin size={14} className="text-green-700" />
-                        <p className="text-xs font-semibold text-green-700">PickUp en tienda</p>
+                        <p className="text-xs font-semibold text-green-700">Retiro por el showroom</p>
                       </div>
                       <span className="text-sm font-bold text-green-700">Gratis</span>
                     </div>
@@ -1111,6 +1112,7 @@ function CheckoutContent() {
                     <label className={labelClass}>Punto de retiro</label>
                     <div className="w-full bg-[#F8F6F1] border border-[#E8E4DD] rounded-lg px-4 py-3 text-sm text-[#3A3530] mb-3">
                       {PICKUP_BRANCH_ADDRESS}
+                      <span className="block mt-1 text-[#6B6560]">{SHOWROOM.hours}. Con el pago confirmado, coordinás el día por WhatsApp.</span>
                     </div>
 
                     <button

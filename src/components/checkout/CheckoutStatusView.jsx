@@ -48,6 +48,7 @@ export default function CheckoutStatusView({
   statusLabel,
   actions = [],
   loadingText,
+  children,
 }) {
   const cfg = VARIANTS[variant] || VARIANTS.success;
   const [copied, setCopied] = useState(false);
@@ -145,6 +146,8 @@ export default function CheckoutStatusView({
           {message}
         </motion.p>
       )}
+
+      {children}
 
       <motion.div
         initial={{ opacity: 0, y: 8 }}
